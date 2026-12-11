@@ -53,7 +53,7 @@ git clone https://github.com/elenakaviani3-wq/Student-Management_system.git
 cd Student-Management_system
 ```
 
-5. Install the required dependencies:
+3. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
