@@ -63,11 +63,6 @@ pip install -r requirements.txt
 
 ```
 
-4. Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
 
 ## How to Run
 
