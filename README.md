@@ -88,12 +88,6 @@ The application uses SQLite to store personal information, including:
 
 The database and its tables are initialized automatically when the application starts.
 
-## Future Improvements
-
-- Add the ability to update existing records.
-- Improve the graphical interface design.
-- Add BMI category classification.
-- Add graphical charts for statistical analysis.
 
 ## Author
 
