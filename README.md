@@ -54,12 +54,11 @@ git clone YOUR_REPOSITORY_URL
 cd BMI-Management-System
 ```
 
-<<<<<<< HEAD
+
 3. Install Requirements:
 
 ```bash
 pip install -r requirements.txt
-=======
 
 
 ```
