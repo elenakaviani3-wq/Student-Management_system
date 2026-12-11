@@ -53,10 +53,10 @@ git clone YOUR_REPOSITORY_URL
 cd BMI-Management-System
 ```
 
-3. Install SQLAlchemy:
+3. Install Requirements:
 
 ```bash
-pip install sqlalchemy
+pip install -r requirements.txt
 ```
 
 Tkinter is generally included with standard Python installations.
@@ -72,7 +72,7 @@ python gui.py
 To run the console-based application:
 
 ```bash
-python emtehan.py
+python console_base.py
 ```
 
 ## Database
