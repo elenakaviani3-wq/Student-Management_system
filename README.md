@@ -33,7 +33,7 @@ BMI-Management-System/
 ├── models.py
 ├── database.py
 ├── gui.py
-├── emtehan.py
+├── console_base.py
 ├── requirements.txt
 ├── .gitignore
 ├── bmi.db
@@ -54,23 +54,15 @@ git clone YOUR_REPOSITORY_URL
 cd BMI-Management-System
 ```
 
-3. Create a virtual environment:
 
-```bash
-python -m venv venv
-```
-
-4. Activate the virtual environment:
-
-```bash
-venv\Scripts\activate
-```
-
-5. Install the required dependencies:
+3. Install Requirements:
 
 ```bash
 pip install -r requirements.txt
+
+
 ```
+
 
 ## How to Run
 
@@ -83,7 +75,7 @@ python gui.py
 To run the console-based application:
 
 ```bash
-python emtehan.py
+python console_base.py
 ```
 
 ## Database
