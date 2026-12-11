@@ -27,7 +27,7 @@ A Python-based application that allows users to register people, calculate their
 ## Project Structure
 
 ```text
-BMI-Management-System/
+Student-Management_system/
 │
 ├── person.py
 ├── models.py
@@ -36,7 +36,6 @@ BMI-Management-System/
 ├── console_base.py
 ├── requirements.txt
 ├── .gitignore
-├── bmi.db
 └── README.md
 ```
 
@@ -45,24 +44,40 @@ BMI-Management-System/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/elenakaviani3-wq/Student-Management_system**?utm_source=chatgpt.com
+git clone https://github.com/elenakaviani3-wq/Student-Management_system.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd BMI-Management-System
+cd Student-Management_system
 ```
 
+3. Create a virtual environment:
 
-3. Install Requirements:
+```bash
+python -m venv venv
+```
+
+4. Activate the virtual environment:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+5. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
-
-
 ```
-
 
 ## How to Run
 
@@ -93,4 +108,4 @@ The database and its tables are initialized automatically when the application s
 
 ## Author
 
-Developed as a Python programming project to practice Object-Oriented Programming, database management, SQLAlchemy, and GUI development.
+Developed by Elen Kaviani as a Python programming project to practice Object-Oriented Programming, database management, SQLAlchemy, and GUI development.
