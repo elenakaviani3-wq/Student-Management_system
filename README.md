@@ -53,26 +53,6 @@ git clone https://github.com/elenakaviani3-wq/Student-Management_system.git
 cd Student-Management_system
 ```
 
-3. Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-4. Activate the virtual environment:
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**macOS / Linux:**
-
-```bash
-source venv/bin/activate
-```
-
 5. Install the required dependencies:
 
 ```bash
