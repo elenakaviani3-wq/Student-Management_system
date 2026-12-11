@@ -1,4 +1,3 @@
-"# Student-Management_system" 
 # BMI Management System
 
 A Python-based application that allows users to register people, calculate their Body Mass Index (BMI), and manage personal information using a graphical user interface.
@@ -30,13 +29,15 @@ A Python-based application that allows users to register people, calculate their
 ```text
 BMI-Management-System/
 │
-├── person.py       # Person class and calculations
-├── models.py       # SQLAlchemy database model
-├── database.py     # Database connection and configuration
-├── gui.py          # Tkinter graphical interface
-├── emtehan.py      # Console-based application
-├── bmi.db          # SQLite database (generated locally)
-└── README.md       # Project documentation
+├── person.py
+├── models.py
+├── database.py
+├── gui.py
+├── console_base.py
+├── requirements.txt
+├── .gitignore
+├── bmi.db
+└── README.md
 ```
 
 ## Installation
@@ -53,13 +54,21 @@ git clone YOUR_REPOSITORY_URL
 cd BMI-Management-System
 ```
 
+<<<<<<< HEAD
 3. Install Requirements:
 
 ```bash
 pip install -r requirements.txt
+=======
+
+
 ```
 
-Tkinter is generally included with standard Python installations.
+4. Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
 
 ## How to Run
 
@@ -87,7 +96,6 @@ The application uses SQLite to store personal information, including:
 - BMI
 
 The database and its tables are initialized automatically when the application starts.
-
 
 ## Author
 
