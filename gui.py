@@ -19,17 +19,14 @@ class PersonGUI:
     # Initialize the application window and its components
     def __init__(self, root):
 
-        # Store the main application window
         self.root = root
-
-        # Set the window title and dimensions
         self.root.title("BMI Management System")
         self.root.geometry("1100x750")
 
         # Create the database and its tables if they do not exist
         create_database()
 
-        # Initialize StringVar objects to manage user input fields
+        # Initialize variables for user input fields
         self.name_var = tk.StringVar()
         self.last_name_var = tk.StringVar()
         self.birth_year_var = tk.StringVar()
@@ -39,7 +36,7 @@ class PersonGUI:
         # Build the graphical interface
         self.create_widgets()
 
-        # Load existing person records into the table
+        # Automatically load existing records into the table
         self.show_people()
 
     # ---------------- CREATE WIDGETS ----------------
@@ -75,7 +72,6 @@ class PersonGUI:
         # Create labels and entry fields dynamically
         for i, (label_text, variable) in enumerate(fields):
 
-            # Create a label for each input field
             ttk.Label(
                 input_frame,
                 text=label_text
@@ -103,40 +99,36 @@ class PersonGUI:
         button_frame = ttk.Frame(self.root)
         button_frame.pack(pady=10)
 
-        # Calculate the person's age and BMI
+        # Calculate button
         ttk.Button(
             button_frame,
             text="Calculate",
             command=self.calculate
         ).grid(row=0, column=0, padx=5)
 
-        # Save a new person record to the database
+        # Save button
         ttk.Button(
             button_frame,
             text="Save",
             command=self.save_person
         ).grid(row=0, column=1, padx=5)
 
-        # Display all registered people in the table
-        ttk.Button(
-            button_frame,
-            text="Show People",
-            command=self.show_people
-        ).grid(row=0, column=2, padx=5)
+        # Show People button removed because records
+        # are already displayed automatically in the main table.
 
-        # Display statistical information about registered people
+        # Statistics button
         ttk.Button(
             button_frame,
             text="Statistics",
             command=self.show_statistics
-        ).grid(row=0, column=3, padx=5)
+        ).grid(row=0, column=2, padx=5)
 
-        # Delete the selected person from the database
+        # Remove button
         ttk.Button(
             button_frame,
             text="Remove",
             command=self.remove_person
-        ).grid(row=0, column=4, padx=5)
+        ).grid(row=0, column=3, padx=5)
 
         # Create a label to display calculation results
         self.result_label = ttk.Label(
@@ -146,7 +138,7 @@ class PersonGUI:
         )
         self.result_label.pack(pady=10)
 
-        # Create a frame to display registered people in a table
+        # Create a frame to display registered people
         table_frame = ttk.LabelFrame(
             self.root,
             text="Registered People",
@@ -181,13 +173,11 @@ class PersonGUI:
         # Configure the headings and alignment of each column
         for column in columns:
 
-            # Set the column heading text
             self.tree.heading(
                 column,
                 text=column
             )
 
-            # Set the column width and center alignment
             self.tree.column(
                 column,
                 width=110,
@@ -206,14 +196,12 @@ class PersonGUI:
             yscrollcommand=scrollbar.set
         )
 
-        # Display the table on the left side of the frame
         self.tree.pack(
             side="left",
             fill="both",
             expand=True
         )
 
-        # Display the scrollbar on the right side of the frame
         scrollbar.pack(
             side="right",
             fill="y"
@@ -234,12 +222,12 @@ class PersonGUI:
                 "Please enter first name and last name."
             )
 
-        # Convert input strings into their appropriate data types
+        # Convert input strings into appropriate data types
         birth_year = int(self.birth_year_var.get())
         height = float(self.height_var.get())
         weight = float(self.weight_var.get())
 
-        # Create a Person object to validate and manage the data
+        # Create a Person object to validate the information
         person = Person(
             name,
             last_name,
@@ -248,7 +236,6 @@ class PersonGUI:
             weight
         )
 
-        # Return the validated Person object
         return person
 
     # ---------------- CALCULATE ----------------
@@ -261,19 +248,18 @@ class PersonGUI:
             # Retrieve and validate the person's information
             person = self.get_person()
 
-            # Calculate age and BMI using the Person class methods
+            # Calculate age and BMI
             age = person.calculate_age()
             bmi = person.calculate_bmi()
 
-            # Update the result label with the calculated values
+            # Display the calculated results
             self.result_label.config(
                 text=f"Age: {age}       BMI: {bmi}"
             )
 
-        # Handle invalid input and data type errors
         except (ValueError, TypeError) as error:
 
-            # Display an error message to the user
+            # Display an error message for invalid input
             messagebox.showerror(
                 "Invalid Input",
                 str(error)
@@ -292,10 +278,10 @@ class PersonGUI:
             # Calculate the person's BMI
             bmi = person.calculate_bmi()
 
-            # Open a database session for saving the record
+            # Open a database session
             with SessionLocal() as session:
 
-                # Create a new database model instance
+                # Create a new database record
                 new_person = PersonModel(
                     name=person.name,
                     last_name=person.last_name,
@@ -305,7 +291,7 @@ class PersonGUI:
                     bmi=bmi
                 )
 
-                # Add the new record to the current session
+                # Add the record to the current session
                 session.add(new_person)
 
                 # Commit the transaction to save the record
@@ -322,13 +308,12 @@ class PersonGUI:
                 text=f"Age: {person.calculate_age()}       BMI: {bmi}"
             )
 
-            # Clear the input fields after successful saving
+            # Clear the input fields
             self.clear_fields()
 
-            # Refresh the table to display the new record
+            # Refresh the table after saving a new person
             self.show_people()
 
-        # Handle invalid input and conversion errors
         except (ValueError, TypeError) as error:
 
             # Display an error message
@@ -337,28 +322,29 @@ class PersonGUI:
                 str(error)
             )
 
-    # ---------------- SHOW PEOPLE ----------------
+    # ---------------- LOAD PEOPLE INTO TABLE ----------------
 
-    # Retrieve and display all registered people from the database
+    # Retrieve and display all registered people
+    # This method is used automatically, without a separate button.
     def show_people(self):
 
         # Remove all existing rows from the table
         for item in self.tree.get_children():
             self.tree.delete(item)
 
-        # Open a database session to retrieve person records
+        # Open a database session
         with SessionLocal() as session:
 
             # Fetch all records from the persons table
             people = session.query(PersonModel).all()
 
-            # Iterate through the retrieved database records
+            # Iterate through all retrieved records
             for person in people:
 
-                # Calculate the person's current age
+                # Calculate the person's age
                 age = date.today().year - person.birth_year
 
-                # Insert the person's information into the Treeview table
+                # Insert the person's information into the table
                 self.tree.insert(
                     "",
                     "end",
@@ -379,13 +365,12 @@ class PersonGUI:
     # Delete the selected person from the database
     def remove_person(self):
 
-        # Get the currently selected row from the table
+        # Get the currently selected row
         selected_item = self.tree.selection()
 
         # Check whether a row has been selected
         if not selected_item:
 
-            # Display a warning if no person is selected
             messagebox.showwarning(
                 "Warning",
                 "Please select a person first!"
@@ -404,31 +389,29 @@ class PersonGUI:
             "Are you sure you want to delete this person?"
         )
 
-        # Cancel the operation if the user selects No
         if not confirm:
             return
 
-        # Open a database session to perform the deletion
+        # Open a database session
         with SessionLocal() as session:
 
-            # Retrieve the person using their primary key
+            # Retrieve the selected person using their primary key
             person = session.get(
                 PersonModel,
                 person_id
             )
 
-            # Check whether the person exists in the database
+            # Check whether the person exists
             if person:
 
-                # Mark the selected record for deletion
+                # Delete the selected database record
                 session.delete(person)
 
-                # Commit the transaction to permanently delete the record
+                # Commit the deletion
                 session.commit()
 
             else:
 
-                # Display a warning if the record does not exist
                 messagebox.showwarning(
                     "Warning",
                     "Person not found!"
@@ -436,13 +419,13 @@ class PersonGUI:
 
                 return
 
-        # Display a success message after deletion
+        # Display a success message
         messagebox.showinfo(
             "Success",
             "Person deleted successfully!"
         )
 
-        # Refresh the table after deleting the record
+        # Refresh the table after deletion
         self.show_people()
 
     # ---------------- STATISTICS ----------------
@@ -450,16 +433,15 @@ class PersonGUI:
     # Calculate and display statistical information about registered people
     def show_statistics(self):
 
-        # Open a database session to retrieve all person records
+        # Open a database session
         with SessionLocal() as session:
 
-            # Fetch all registered people
+            # Retrieve all registered people
             people = session.query(PersonModel).all()
 
-            # Check whether there are any registered people
+            # Check whether the database contains any records
             if not people:
 
-                # Display an informational message if the database is empty
                 messagebox.showinfo(
                     "Statistics",
                     "No people registered yet."
@@ -477,36 +459,65 @@ class PersonGUI:
                 person.weight for person in people
             ]
 
-            # Calculate the average height and weight
+            # Calculate average height and weight
             avg_height = sum(heights) / len(heights)
             avg_weight = sum(weights) / len(weights)
 
-            # Find the maximum and minimum height values
-            max_height = max(heights)
-            min_height = min(heights)
+            # Find the person with the maximum height
+            tallest_person = max(
+                people,
+                key=lambda person: person.height
+            )
 
-            # Find the maximum and minimum weight values
-            max_weight = max(weights)
-            min_weight = min(weights)
+            # Find the person with the minimum height
+            shortest_person = min(
+                people,
+                key=lambda person: person.height
+            )
 
-            # Format all statistical results into a single text string
+            # Find the person with the maximum weight
+            heaviest_person = max(
+                people,
+                key=lambda person: person.weight
+            )
+
+            # Find the person with the minimum weight
+            lightest_person = min(
+                people,
+                key=lambda person: person.weight
+            )
+
+            # Format all statistical results into a text string
             statistics_text = f"""
 Number of People: {len(people)}
 
 HEIGHT STATISTICS
 
 Average Height: {avg_height:.2f} cm
-Maximum Height: {max_height:.2f} cm
-Minimum Height: {min_height:.2f} cm
+
+Tallest Person:
+Name: {tallest_person.name} {tallest_person.last_name}
+Height: {tallest_person.height:.2f} cm
+
+Shortest Person:
+Name: {shortest_person.name} {shortest_person.last_name}
+Height: {shortest_person.height:.2f} cm
+
 
 WEIGHT STATISTICS
 
 Average Weight: {avg_weight:.2f} kg
-Maximum Weight: {max_weight:.2f} kg
-Minimum Weight: {min_weight:.2f} kg
+
+Heaviest Person:
+Name: {heaviest_person.name} {heaviest_person.last_name}
+Weight: {heaviest_person.weight:.2f} kg
+
+Lightest Person:
+Name: {lightest_person.name} {lightest_person.last_name}
+Weight: {lightest_person.weight:.2f} kg
 """
 
-            # Display the statistical results in a message box
+            # Display all statistical results in a message box
             messagebox.showinfo(
                 "Statistics",
                 statistics_text
@@ -517,7 +528,6 @@ Minimum Weight: {min_weight:.2f} kg
     # Clear all input fields after saving a person
     def clear_fields(self):
 
-        # Reset each StringVar to an empty string
         self.name_var.set("")
         self.last_name_var.set("")
         self.birth_year_var.set("")
@@ -536,5 +546,5 @@ if __name__ == "__main__":
     # Create an instance of the PersonGUI class
     app = PersonGUI(root)
 
-    # Start the Tkinter event loop and keep the window running
+    # Start the Tkinter event loop
     root.mainloop()
